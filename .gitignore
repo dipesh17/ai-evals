@@ -2,6 +2,3 @@
 __pycache__/
 *.pyc
 .env
-results/*
-!results/.gitkeep
-.pytest_cache/

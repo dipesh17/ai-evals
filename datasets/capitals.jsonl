@@ -1,5 +1,0 @@
-{"id": "capital-france", "grader": "exact_match", "prompt": "What is the capital of France? Answer with the city name only.", "expected": "Paris"}
-{"id": "capital-australia", "grader": "exact_match", "prompt": "What is the capital of Australia? Answer with the city name only.", "expected": "Canberra"}
-{"id": "capital-canada", "grader": "exact_match", "prompt": "What is the capital of Canada? Answer with the city name only.", "expected": "Ottawa"}
-{"id": "capital-brazil", "grader": "exact_match", "prompt": "What is the capital of Brazil? Answer with the city name only.", "expected": "Brasília"}
-{"id": "capitals-multi", "grader": "contains", "prompt": "Name the capitals of Japan, Kenya and Peru.", "expected": ["Tokyo", "Nairobi", "Lima"]}
