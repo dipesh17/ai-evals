@@ -1,0 +1,4 @@
+{"id": "apples", "grader": "numeric", "prompt": "Sam has 3 boxes of 12 apples and gives away 7 apples. How many are left? End your answer with the number.", "expected": 29}
+{"id": "train-speed", "grader": "numeric", "prompt": "A train covers 180 km in 2.5 hours. What is its average speed in km/h? End your answer with the number.", "expected": 72}
+{"id": "percent", "grader": "numeric", "prompt": "A $80 jacket is discounted 15%, then 10% sales tax is added to the discounted price. What is the final price in dollars? End your answer with the number.", "expected": 74.8, "tolerance": 0.01}
+{"id": "date-format", "grader": "regex", "prompt": "Write today's date 18 December 2026 in ISO 8601 format. Reply with the date only.", "pattern": "^\\s*2026-12-18\\s*$"}

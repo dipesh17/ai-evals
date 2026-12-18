@@ -1,0 +1,12 @@
+[project]
+name = "ai-evals"
+version = "0.1.0"
+description = "A small playground for learning how to evaluate LLM outputs with Claude."
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.22"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
