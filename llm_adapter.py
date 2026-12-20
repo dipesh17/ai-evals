@@ -28,7 +28,7 @@ TIMEOUT_SECONDS = 180
 CLAUDE_FAMILIES = ("opus", "sonnet", "haiku")
 
 
-def normalize_claude_model(model):
+def normalize_claude_model(model: str) -> str:
     # "opus 5.5", "Opus-5.5" and "claude-opus-5-5" all become "claude-opus-5-5".
     name = re.sub(r"[\s._]+", "-", model.strip().lower())
     if name in CLAUDE_FAMILIES or name.startswith("claude-"):
@@ -38,7 +38,7 @@ def normalize_claude_model(model):
     return name
 
 
-def run(cmd):
+def run(cmd: list[str]) -> str:
     # stdin=DEVNULL: codex exec otherwise waits for extra input on stdin and hangs in the IDE.
     result = subprocess.run(
         cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=TIMEOUT_SECONDS
@@ -48,7 +48,7 @@ def run(cmd):
     return result.stdout.strip()
 
 
-def ask_claude(prompt, model, web_search):
+def ask_claude(prompt: str, model: str | None, web_search: bool) -> str:
     cmd = ["claude", "-p", prompt]
     if model:
         cmd += ["--model", normalize_claude_model(model)]
@@ -59,7 +59,7 @@ def ask_claude(prompt, model, web_search):
     return run(cmd)
 
 
-def ask_codex(prompt, model, web_search):
+def ask_codex(prompt: str, model: str, web_search: bool) -> str:
     if not shutil.which("codex"):
         raise RuntimeError("Codex CLI not installed. Run: brew install codex && codex login")
     web_mode = "live" if web_search else "disabled"
@@ -67,12 +67,32 @@ def ask_codex(prompt, model, web_search):
     return run(cmd)
 
 
-def ask_model(prompt, provider="claude", model=None, web_search=False):
-    """Send prompt to a model through its CLI and return the reply as text.
+def ask_model(prompt: str, provider: str = "claude", model: str | None = None, web_search: bool = False) -> str:
+    """Send a prompt to an LLM through its CLI and return the reply as text.
 
-    provider: "claude" or "codex".
-    model: optional, e.g. "opus 5.5" or "gpt-6-luna". Defaults to the .env model.
-    web_search: let the model search the web. Off by default.
+    Runs on your Claude / ChatGPT subscription, not API credits.
+
+    Args:
+        prompt: The full text to send. This is the only message the model sees.
+        provider: Which CLI to call: "claude" (Claude Code) or "codex" (Codex CLI).
+        model: Optional model name, e.g. "opus 5.5" or "gpt-6-luna". If omitted,
+            uses ANTHROPIC_MODEL (claude) or OPEN_AI_MODEL (codex) from .env.
+        web_search: If True, the model may search and fetch web pages. Off by default.
+
+    Returns:
+        The model's reply, with surrounding whitespace removed.
+
+    Raises:
+        ValueError: If provider is not "claude" or "codex".
+        RuntimeError: If the CLI fails, is not installed, or is not logged in.
+            The message holds the CLI's error output.
+        subprocess.TimeoutExpired: If the CLI takes longer than TIMEOUT_SECONDS.
+
+    Examples:
+        ask_model("Hello")                                  # Claude, model from .env
+        ask_model("Hello", provider="codex")                # Codex, model from .env
+        ask_model("Hello", provider="claude", model="opus 5.5")
+        ask_model("Latest AI news?", web_search=True)
     """
     if provider == "claude":
         return ask_claude(prompt, model or config.get("ANTHROPIC_MODEL"), web_search)
