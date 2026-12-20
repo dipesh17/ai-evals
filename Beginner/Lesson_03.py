@@ -58,7 +58,7 @@ if __name__ == "__main__":
 
     actual = ask_model(
         build_prompt(case["query"]),
-        provider="claude",
+        provider="codex",
     )
 
     print("Query:", case["query"])

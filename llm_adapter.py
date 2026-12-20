@@ -26,6 +26,8 @@ config = dotenv_values(Path(__file__).with_name(".env"))
 PROVIDERS = ("claude", "codex")
 TIMEOUT_SECONDS = 180
 CLAUDE_FAMILIES = ("opus", "sonnet", "haiku")
+HIGHLIGHT = "\033[1;36m"  # bold cyan
+RESET = "\033[0m"
 
 
 def normalize_claude_model(model: str) -> str:
@@ -67,6 +69,20 @@ def ask_codex(prompt: str, model: str, web_search: bool) -> str:
     return run(cmd)
 
 
+def resolve_model(provider: str, model: str | None = None) -> str | None:
+    # The model that will actually answer: the one you passed, else the .env default.
+    if provider == "claude":
+        return normalize_claude_model(model) if model else config.get("ANTHROPIC_MODEL")
+    if provider == "codex":
+        return model or config.get("OPEN_AI_MODEL") or "gpt-6-luna"
+    raise ValueError(f"Unknown provider {provider!r}. Choose one of: {', '.join(PROVIDERS)}")
+
+
+def announce(provider: str, model: str | None) -> None:
+    # Prints which provider and model are answering, in bold cyan so it stands out.
+    print(f"{HIGHLIGHT}[{provider} | {model or 'CLI default'}]{RESET}")
+
+
 def ask_model(prompt: str, provider: str = "claude", model: str | None = None, web_search: bool = False) -> str:
     """Send a prompt to an LLM through its CLI and return the reply as text.
 
@@ -94,8 +110,8 @@ def ask_model(prompt: str, provider: str = "claude", model: str | None = None, w
         ask_model("Hello", provider="claude", model="opus 5.5")
         ask_model("Latest AI news?", web_search=True)
     """
+    model = resolve_model(provider, model)
+    announce(provider, model)
     if provider == "claude":
-        return ask_claude(prompt, model or config.get("ANTHROPIC_MODEL"), web_search)
-    if provider == "codex":
-        return ask_codex(prompt, model or config.get("OPEN_AI_MODEL") or "gpt-6-luna", web_search)
-    raise ValueError(f"Unknown provider {provider!r}. Choose one of: {', '.join(PROVIDERS)}")
+        return ask_claude(prompt, model, web_search)
+    return ask_codex(prompt, model, web_search)
