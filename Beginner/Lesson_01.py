@@ -1,3 +1,24 @@
+"""
+Lesson 01 - Your first eval: grade one answer at a time
+
+Scenario
+--------
+A credit bureau's support assistant reads each customer request and
+routes it to a team (e.g. "account_access", "record_dispute").
+Before trusting it, we want to know: did it pick the right team?
+
+What we are trying to achieve
+-----------------------------
+- Write down test cases: the request, the label we EXPECT, and the
+  label the assistant ACTUALLY gave.
+- Compare expected vs actual with a simple exact-match check.
+- Print PASS/FAIL for each case and a total score.
+
+ticket-02 is wrong on purpose (a dispute routed to account_access),
+so we can see that the check catches a mistake rather than passing
+everything.
+"""
+
 cases = [
     {
         "id": "ticket-01",
