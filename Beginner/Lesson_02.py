@@ -27,8 +27,6 @@ Next step: replace the fake list with real LLM output. run_eval()
 and exact_match() stay the same.
 """
 
-from re import match
-
 CASES = [
     {
         "id": "CK_001",

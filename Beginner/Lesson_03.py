@@ -31,7 +31,6 @@ from llm_adapter import ask_model
 
 
 def build_prompt(query):
-
     return f"""Classify the customer message
 into exactly one label:
 
