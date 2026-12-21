@@ -7,12 +7,15 @@ Same credit bureau support chatbot as Lessons 05 to 08, using
 datasets/credit_report_v2.jsonl. The new cases add harder inputs:
 noisy typing, cross-intent queries, and a prompt injection attempt.
 
-Why
----
-A dataset can pass validation (Lesson 08) and still be too narrow to
-trust. If a label has no cases, or most cases are easy, a high score
-says little. Checking the spread first tells us what the score can and
-cannot prove, so it runs before we trust any results.
+Why we need it:
+--------
+An eval score only means something if the dataset covers the cases you care about. Counting the dataset shows gaps you could otherwise miss:
+
+- A label with no cases. If nothing expects out_of_scope, the eval can never tell whether the bot refuses off-topic questions. That's why I added CR107 last time.
+- Skewed difficulty. If most cases are "easy", a high score says little about the hard ones.
+- Missing categories. If there are no prompt_injection or noisy_input cases, the bot's behaviour on those inputs is untested.
+
+Lesson 8 checks that the dataset is valid, meaning every record is well-formed. Lesson 9 checks that the valid dataset is also balanced. A dataset can pass validation and still be too narrow to trust, so this check runs first.
 
 What we are trying to achieve
 -----------------------------
