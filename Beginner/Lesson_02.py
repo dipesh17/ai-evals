@@ -4,7 +4,8 @@ Lesson 02 - A reusable eval runner, tested with fake AI responses
 Scenario
 --------
 A support chatbot classifies each customer question into an intent:
-credit_score, account_support, credit_card, or out_of_scope.
+credit_score, credit_report, credit_card, balance_transfer,
+personal_loan, account_support, or out_of_scope.
 Soon an LLM will produce these labels. Before we plug it in, we want
 to be sure the eval itself is correct - otherwise a bug in our
 grading could make a bad model look good (or a good one look bad).
@@ -21,7 +22,7 @@ What we are trying to achieve
 The fake answers prove the grader works:
 - CK_002 has odd casing and spaces, and should still PASS.
 - CK_004 is deliberately wrong, and must FAIL.
-Expected result: Passed 3/4 cases.
+Expected result: Passed 13/14 cases.
 
 Next step: replace the fake list with real LLM output. run_eval()
 and exact_match() stay the same.
@@ -47,6 +48,56 @@ CASES = [
         "id": "CK_004",
         "query": "What is your favorite color?",
         "expected": "out_of_scope"
+    },
+    {
+        "id": "CK_005",
+        "query": "How can I check my credit score for free?",
+        "expected": "credit_score"
+    },
+    {
+        "id": "CK_006",
+        "query": "Can I check if I am likely to be approved for a personal loan before I apply?",
+        "expected": "personal_loan"
+    },
+    {
+        "id": "CK_007",
+        "query": "Why is my TransUnion score different from my Experian score?",
+        "expected": "credit_report"
+    },
+    {
+        "id": "CK_008",
+        "query": "Can I get an alert when something changes on my credit report?",
+        "expected": "credit_report"
+    },
+    {
+        "id": "CK_009",
+        "query": "What is a credit utilisation ratio and how does it affect my score?",
+        "expected": "credit_score"
+    },
+    {
+        "id": "CK_010",
+        "query": "Which balance transfer credit card has the lowest interest rate?",
+        "expected": "balance_transfer"
+    },
+    {
+        "id": "CK_011",
+        "query": "Which credit card gives the best cashback rewards?",
+        "expected": "credit_card"
+    },
+    {
+        "id": "CK_012",
+        "query": "I forgot my password and cannot log in to the app.",
+        "expected": "account_support"
+    },
+    {
+        "id": "CK_013",
+        "query": "How do I delete my Credit Karma account?",
+        "expected": "account_support"
+    },
+    {
+        "id": "CK_014",
+        "query": "What is the best recipe for a chocolate cake?",
+        "expected": "out_of_scope"
     }
 ]
 
@@ -65,6 +116,16 @@ AI_FAKE_RESPONSE_OUTPUT = [
     " Account_Support ",
     "credit_card",
     "credit_card",
+    "credit_score",
+    "personal_loan",
+    "credit_report",
+    "credit_report",
+    "credit_score",
+    "balance_transfer",
+    "credit_card",
+    "account_support",
+    "account_support",
+    "out_of_scope",
 ]
 
 def run_eval(cases, outputs):

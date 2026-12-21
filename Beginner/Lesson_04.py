@@ -16,6 +16,10 @@ What we are trying to achieve
   was wrong.
 - Save every case to results/<provider>_<run_id>.jsonl so each run
   can be checked later.
+- Also save the FAIL cases to results/failed_<provider>_<run_id>.jsonl
+  and the ERROR cases to results/error_<provider>_<run_id>.jsonl, with
+  only the expected and actual answers (or the error) for each one.
+  A file is only created when that kind of case exists.
 - Print the pass count and two accuracy numbers: one that ignores
   errors, and one that counts them as misses.
 
@@ -35,6 +39,20 @@ from Lesson_02 import CASES, exact_match
 from Lesson_03 import build_prompt
 from llm_adapter import ask_model, resolve_model
 
+# The fields shown in the failed and error files, so each one reads on its own.
+SUMMARY_FIELDS = ["id", "query", "expected", "actual", "status", "error", "provider", "model", "run_id"]
+
+
+def write_summary(results_dir, label, provider, run_id, records):
+    if not records:
+        return None
+
+    path = results_dir / f"{label}_{provider}_{run_id}.jsonl"
+    with path.open("x", encoding="utf-8") as file:
+        for record in records:
+            file.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return path
+
 
 def run_eval(provider, model=None):
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -47,6 +65,8 @@ def run_eval(provider, model=None):
     path = results_dir / f"{provider}_{run_id}.jsonl"
 
     counts = {"PASS": 0, "FAIL": 0, "ERROR": 0}
+    failures = []
+    errors_found = []
 
     with path.open("x", encoding="utf-8") as file:
         for case in CASES:
@@ -80,7 +100,15 @@ def run_eval(provider, model=None):
             file.write(json.dumps(record, ensure_ascii=False) + "\n")
             file.flush()
 
+            if status == "FAIL":
+                failures.append({key: record[key] for key in SUMMARY_FIELDS})
+            elif status == "ERROR":
+                errors_found.append({key: record[key] for key in SUMMARY_FIELDS})
+
             print(f'{case["id"]}: {status}')
+
+    failed_path = write_summary(results_dir, "failed", provider, run_id, failures)
+    error_path = write_summary(results_dir, "error", provider, run_id, errors_found)
 
     passed, failed, errors = counts["PASS"], counts["FAIL"], counts["ERROR"]
     completed = passed + failed
@@ -97,6 +125,11 @@ def run_eval(provider, model=None):
     print(f"End-to-end pass rate: {passed / len(CASES):.1%}")
 
     print(f"Results: {path}")
+
+    if failed_path:
+        print(f"Failed cases: {failed_path}")
+    if error_path:
+        print(f"Error cases: {error_path}")
 
 
 if __name__ == "__main__":
