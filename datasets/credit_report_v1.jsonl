@@ -1,0 +1,6 @@
+{"id": "CR001", "query": "There is a loan on my report that I never applied for.", "expected": "unrecognised_account"}
+{"id": "CR002", "query": "My previous address is incorrect.", "expected": "incorrect_information"}
+{"id": "CR003", "query": "My mortgage is not showing on my credit report.", "expected": "missing_account"}
+{"id": "CR004", "query": "Why is there a hard search on my report?", "expected": "credit_search"}
+{"id": "CR005", "query": "How often is my credit report updated?", "expected": "general_enquiry"}
+{"id": "CR006", "query": "What is the weather in London?", "expected": "out_of_scope"}
