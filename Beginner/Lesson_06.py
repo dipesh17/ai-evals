@@ -9,6 +9,13 @@ will grow, and results from each run are already saved as JSONL in
 Lesson 04. JSONL (one JSON object per line) is easier to append to,
 stream, and compare line by line in a diff.
 
+Why
+---
+A JSON list has to be rewritten in full to add one case, so a diff
+shows the whole file changed. JSONL lets us append one line per case
+and see exactly what changed. It can also be read one line at a time,
+which keeps large files manageable.
+
 What we are trying to achieve
 -----------------------------
 - Convert datasets/credit_report_v1.json into

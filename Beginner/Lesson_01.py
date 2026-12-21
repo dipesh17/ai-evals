@@ -7,6 +7,12 @@ A credit bureau's support assistant reads each customer request and
 routes it to a team (e.g. "account_access", "record_dispute").
 Before trusting it, we want to know: did it pick the right team?
 
+Why
+---
+A single answer tells us nothing. A fixed list of cases with known
+answers gives a score we can repeat and compare over time, so we can
+tell whether the assistant is getting better or worse.
+
 What we are trying to achieve
 -----------------------------
 - Write down test cases: the request, the label we EXPECT, and the

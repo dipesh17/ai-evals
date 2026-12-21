@@ -10,6 +10,12 @@ Soon an LLM will produce these labels. Before we plug it in, we want
 to be sure the eval itself is correct - otherwise a bug in our
 grading could make a bad model look good (or a good one look bad).
 
+Why
+---
+The grading code can be wrong too. If the grader has a bug, a bad
+model can look good. Testing the eval with fake answers we control
+proves the grader works before we spend money on real model calls.
+
 What we are trying to achieve
 -----------------------------
 - Keep the test cases (query + expected label) separate from the

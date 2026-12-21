@@ -7,6 +7,13 @@ Same credit bureau support chatbot as Lessons 02 and 03. We now run
 every test case in CASES through a real model (Claude or Codex) and
 grade each answer.
 
+Why
+---
+One case proves little. A full run gives a score for the whole
+dataset, and saved results let us compare runs after a prompt or
+model change and see which cases failed. ERROR is kept apart from
+FAIL because a failed API call says nothing about the model's answer.
+
 What we are trying to achieve
 -----------------------------
 - Build a prompt for each case with build_prompt() and send it with

@@ -7,6 +7,12 @@ Same credit bureau support chatbot as Lessons 05 and 06. The cases
 are stored in datasets/credit_report_v1.jsonl, one customer query
 and its expected label per line.
 
+Why
+---
+A plain dict accepts any key. A typo such as "querry" returns None
+silently, and the eval runs on bad data without any error. A
+dataclass fixes the field names, so the same typo fails immediately.
+
 What we are trying to achieve
 -----------------------------
 - Describe one eval case with an EvalCase dataclass (id, query,

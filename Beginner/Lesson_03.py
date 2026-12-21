@@ -7,6 +7,13 @@ Same credit bureau support chatbot as Lesson 02. Instead of canned
 answers, we now ask a real model (Claude) to classify each customer
 message into one label.
 
+Why
+---
+Fake answers prove the grader, but the real question is how a model
+behaves. The prompt lists each label and its meaning, so the model's
+answer can be checked against one exact label. We start with one case
+to keep cost and debugging small.
+
 What we are trying to achieve
 -----------------------------
 - Build a prompt that lists the labels and their meaning, and tells

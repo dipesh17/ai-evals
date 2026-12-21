@@ -10,6 +10,13 @@ with the label the chatbot should return, such as:
 unrecognised_account, incorrect_information, missing_account,
 credit_search, general_enquiry, or out_of_scope.
 
+Why
+---
+Hard-coded cases mean every new case is a code edit, and the dataset
+cannot be reviewed on its own. A data file lets people add cases
+without touching code, and printing the cases before a run shows
+exactly what is being tested.
+
 What we are trying to achieve
 -----------------------------
 - Keep the test cases in datasets/credit_report_v1.json, so they can
