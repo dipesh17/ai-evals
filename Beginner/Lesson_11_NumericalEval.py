@@ -34,8 +34,7 @@ def numerical_match(
     if tolerance < 0:
         raise ValueError("Tolerance cannot be negative")
 
-    # abs() measures the difference regardless
-    # of whether the AI overestimates or underestimates.
+    # abs() measures the difference
     difference = abs(actual - expected)
 
     # Equality is accepted at the tolerance boundary.
