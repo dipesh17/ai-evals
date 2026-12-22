@@ -8,8 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 
-from Lesson_07 import EvalCase
-from Lesson_08 import (
+from Lesson_07_TypedEvalCaseDataclass import EvalCase
+from Lesson_08_ValidateDatasetRecords import (
     validate_record,
     DatasetValidationError,
     ALLOWED_LABELS,

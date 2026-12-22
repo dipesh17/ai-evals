@@ -45,13 +45,13 @@ What we are trying to achieve
 Expected result: Validation successful: 6 cases
 
 Run it from this folder:
-    python Lesson_08.py
+    python Lesson_08_ValidateDatasetRecords.py
 """
 
 import json
 from pathlib import Path
 
-from Lesson_07 import EvalCase
+from Lesson_07_TypedEvalCaseDataclass import EvalCase
 
 
 ALLOWED_LABELS = {

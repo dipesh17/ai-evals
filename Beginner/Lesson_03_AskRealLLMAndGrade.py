@@ -33,7 +33,7 @@ from pathlib import Path
 # llm_adapter.py lives in the project root, one folder up from this file.
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from Lesson_02 import CASES, exact_match
+from Lesson_02_EvalRunnerWithFakeAnswers import CASES, exact_match
 from llm_adapter import ask_model
 
 

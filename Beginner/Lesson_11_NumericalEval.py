@@ -10,7 +10,7 @@ Learning objectives:
 3. Use Decimal for monetary values.
 
 Run from the project root:
-    python Beginner/Lesson_11.py
+    python Beginner/Lesson_11_NumericalEval.py
 
 No external dependencies or LLM calls required.
 """

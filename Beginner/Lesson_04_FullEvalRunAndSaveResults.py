@@ -31,8 +31,8 @@ What we are trying to achieve
   errors, and one that counts them as misses.
 
 Run it from this folder:
-    python Lesson_04.py claude
-    python Lesson_04.py codex --model <model-name>
+    python Lesson_04_FullEvalRunAndSaveResults.py claude
+    python Lesson_04_FullEvalRunAndSaveResults.py codex --model <model-name>
 """
 
 import argparse
@@ -42,8 +42,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 
-from Lesson_02 import CASES, exact_match
-from Lesson_03 import build_prompt
+from Lesson_02_EvalRunnerWithFakeAnswers import CASES, exact_match
+from Lesson_03_AskRealLLMAndGrade import build_prompt
 from llm_adapter import ask_model, resolve_model
 
 # The fields shown in the failed and error files, so each one reads on its own.

@@ -28,13 +28,13 @@ What we are trying to achieve
 Expected result: Loaded 6 cases, CR001 to CR006.
 
 Run it from this folder:
-    python Lesson_06.py
+    python Lesson_06_StoreDatasetAsJSONL.py
 """
 
 import json
 from pathlib import Path
 
-from Lesson_05 import load_dataset
+from Lesson_05_LoadDatasetFromJSON import load_dataset
 
 
 DATASET_DIR = Path(__file__).resolve().parent.parent / "datasets"

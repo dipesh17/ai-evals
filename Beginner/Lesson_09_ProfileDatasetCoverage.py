@@ -25,13 +25,13 @@ What we are trying to achieve
   dataset that is mostly easy cases.
 
 Run it from this folder:
-    python Lesson_09.py
+    python Lesson_09_ProfileDatasetCoverage.py
 """
 
 from collections import Counter
 from pathlib import Path
 
-from Lesson_06 import load_jsonl
+from Lesson_06_StoreDatasetAsJSONL import load_jsonl
 
 
 def profile_dataset(records: list[dict]) -> dict:

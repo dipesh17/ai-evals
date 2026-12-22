@@ -23,13 +23,13 @@ What we are trying to achieve
 - Print each case, so we can check the typed objects match the file.
 
 Run it from this folder:
-    python Lesson_07.py
+    python Lesson_07_TypedEvalCaseDataclass.py
 """
 
 from dataclasses import dataclass
 from pathlib import Path
 
-from Lesson_06 import load_jsonl
+from Lesson_06_StoreDatasetAsJSONL import load_jsonl
 
 
 @dataclass(frozen=True)

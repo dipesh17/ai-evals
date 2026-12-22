@@ -25,7 +25,7 @@ What we are trying to achieve
   read the dataset before running a model against it.
 
 Run it from this folder:
-    python Lesson_05.py
+    python Lesson_05_LoadDatasetFromJSON.py
 """
 
 import json
