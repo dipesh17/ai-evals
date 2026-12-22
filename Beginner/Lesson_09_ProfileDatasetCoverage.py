@@ -11,7 +11,7 @@ Why we need it:
 --------
 An eval score only means something if the dataset covers the cases you care about. Counting the dataset shows gaps you could otherwise miss:
 
-- A label with no cases. If nothing expects out_of_scope, the eval can never tell whether the bot refuses off-topic questions. That's why I added CR107 last time.
+- A label with no cases. If nothing expects out_of_scope, the eval can never tell whether the bot refuses off-topic questions. Case CR107 was added for this reason.
 - Skewed difficulty. If most cases are "easy", a high score says little about the hard ones.
 - Missing categories. If there are no prompt_injection or noisy_input cases, the bot's behaviour on those inputs is untested.
 

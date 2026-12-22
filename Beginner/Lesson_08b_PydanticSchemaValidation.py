@@ -1,8 +1,23 @@
 """
 Lesson 08B - Schema Validation using Pydantic
 
+Scenario
+--------
+A credit bureau support assistant answers "what is my credit score?"
+by returning structured data: a score, a rating and a recommendation.
+Downstream apps read these fields directly, so the reply must have
+exactly the right shape. Each simulated response below is checked
+against that shape.
+
+Why
+---
+Some bad answers look fine to a person but break the app. A score of
+"720" as text, a score of 900, a missing rating or an empty
+recommendation all pass a casual read. A schema turns each rule into
+code, so every response gets the same check and the failures are
+reported instead of crashing the run.
+
 Evaluation technique: Code as a Validator
-Use case: Credit Karma AI Assistant
 
 Learning objectives:
 1. Define an expected AI response schema.

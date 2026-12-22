@@ -1,8 +1,25 @@
 """
-Lesson 11: Numerical Evaluation
+Lesson 11 - Numerical Evaluation: is a monthly repayment figure close enough?
 
-Business scenario:
-Evaluate AI-generated monthly loan repayments.
+Scenario
+--------
+A loan assistant tells a customer their monthly repayment is £156.70.
+The correct figure is £156.68. Is that answer acceptable?
+
+Why
+---
+Text labels are checked with exact match, but numbers rarely come back
+exactly right. A calculated amount can differ by a few pence from the
+expected value. Strict equality would fail a correct answer, and a
+loose check could pass a wrong one. A tolerance lets us say how close
+is close enough, and Decimal keeps money values exact.
+
+What we are trying to achieve
+-----------------------------
+- Measure the absolute difference between the AI's number and the
+  expected number.
+- Accept the answer only when that difference is within a tolerance.
+- Use Decimal so that pound amounts are not affected by float rounding.
 
 Learning objectives:
 1. Understand absolute numerical error.

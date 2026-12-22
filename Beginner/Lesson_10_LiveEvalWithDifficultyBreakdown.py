@@ -1,3 +1,34 @@
+"""
+Lesson 10 - Live eval with a difficulty breakdown
+
+Scenario
+--------
+The same credit bureau support chatbot as Lessons 02 to 09, now using
+the larger datasets/credit_report_v2.jsonl. It adds harder inputs:
+easy, medium and hard cases, noisy typing, cross-intent queries and a
+prompt injection attempt. Each case is sent to a real model (Claude or
+Codex) and graded against its expected label.
+
+Why
+---
+One overall score can hide a weak spot. A model may pass 90% of easy
+cases and fail most hard ones, and the total would still look good.
+Splitting the results by difficulty shows where the model struggles,
+and saving every run to results/ lets us compare runs after a change.
+
+What we are trying to achieve
+-----------------------------
+- Load and validate every case in the v2 dataset before any model call.
+- Ask the model each question with the labelled prompt and grade the
+  answer as PASS, FAIL or ERROR.
+- Print an overall score and a score per difficulty level.
+- Save each case to results/<provider>_<run_id>.jsonl.
+
+Run it from the Beginner folder:
+    python Lesson_10_LiveEvalWithDifficultyBreakdown.py claude
+    python Lesson_10_LiveEvalWithDifficultyBreakdown.py codex --model <model-name>
+"""
+
 import argparse
 import json
 import subprocess
