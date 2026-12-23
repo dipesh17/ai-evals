@@ -2,3 +2,11 @@
 {"id":"G002","split":"development","query":"There is a loan I do not recognise.","expected":"credit_report"}
 {"id":"G003","split":"held_out","query":"My password reset link is not working.","expected":"account_access"}
 {"id":"G004","split":"held_out","query":"A lender has recorded the wrong balance on my credit file.","expected":"credit_report"}
+{"id":"G005","split":"development","query":"I forgot my password and the app keeps rejecting it.","expected":"account_access"}
+{"id":"G006","split":"development","query":"A utility bill I paid is showing as an unpaid account on my credit file.","expected":"credit_report"}
+{"id":"G007","split":"development","query":"My two-factor codes never arrive by text message.","expected":"account_access"}
+{"id":"G008","split":"development","query":"A default from 2019 is still listed on my report after it was settled.","expected":"credit_report"}
+{"id":"G009","split":"held_out","query":"I am locked out after too many failed login attempts.","expected":"account_access"}
+{"id":"G010","split":"held_out","query":"A closed credit card still shows as open on my credit file.","expected":"credit_report"}
+{"id":"G011","split":"held_out","query":"I changed my email address and cannot sign in with the old one.","expected":"account_access"}
+{"id":"G012","split":"held_out","query":"My credit limit is shown lower than the limit my bank gave me.","expected":"credit_report"}

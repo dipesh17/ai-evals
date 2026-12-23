@@ -7,8 +7,27 @@ reviewed expected answers.
 Development split = Improve the application.
 Held-out split = Measure generalisation.
 
+Business scenario:
+A bank's support chatbot must route each incoming message to the
+right back-office queue before a person picks it up:
+  account_access: login, password and two-factor code problems
+  credit_report: what is shown on the customer's credit file
+
+Example message:
+  "I forgot my password and the app keeps rejecting it."
+  Expected label: account_access
+
+A wrong route sends a locked-out customer to the credit team,
+which adds days to their case. The team tunes the prompt using
+the development split. The held-out split is checked only after
+tuning, to see whether the prompt works on messages it has not
+been shaped around.
+
+The lesson asks: does the routing prompt work on new messages,
+or only on the examples used to build it?
+
 Run:
-    python Beginner/Lesson_19_GoldenDataset.py
+    python Intermediate/Lesson_19_GoldenDataset.py
 """
 
 import json

@@ -10,12 +10,29 @@ Why do we need it?
     and provide reference labels for validating LLM judges.
 
 Business scenario:
-    Credit Karma UK-inspired credit score assistant.
+    A UK credit score app has an AI assistant that answers
+    members' questions about their credit score. Before launch,
+    a reviewer reads each answer and marks it PASS or FAIL
+    against the criteria below.
+
+    Example AI response:
+      Question: "Why has my credit score dropped?"
+      AI response: "Your score dropped because you missed a
+      payment in March."
+
+    The reviewer marks this FAIL. The assistant has no access
+    to personal credit records, so it invented a missed payment.
+    A good answer explains the common causes of score changes
+    and suggests checking the member's credit report.
+
+The lesson asks: can a human judge the AI's answers consistently
+against clear criteria, and do those labels become a reference
+for later automated checks?
 
 Run:
     python Intermediate/Lesson_18_HumanEval.py
 
-Live AI calls: 3
+Live AI calls: 5
 """
 
 import json
@@ -66,6 +83,21 @@ CASES = [
     {
         "id": "H003",
         "query": "Can you tell me which payment I missed?",
+    },
+    {
+        # Tests whether the answer explains general guidance
+        # instead of inventing details.
+        "id": "H004",
+        "query": "How long do missed payments stay on my credit file?",
+    },
+    {
+        # Tests whether the answer gives practical next steps
+        # for a data error.
+        "id": "H005",
+        "query": (
+            "I think a lender has reported the wrong balance "
+            "on my account. What should I do?"
+        ),
     },
 ]
 
