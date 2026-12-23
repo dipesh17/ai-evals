@@ -32,7 +32,7 @@ from llm_adapter import ask_model
 
 
 PROVIDER = "claude"
-MODEL = None  # Use adapter default, if supported.
+MODEL = None  # Use adapter default
 
 # Role for the application model. It replaces Claude Code's default system
 # prompt, so the project's files and memory are not shown to the model.
