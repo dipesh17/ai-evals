@@ -50,8 +50,11 @@ def run(cmd: list[str]) -> str:
     return result.stdout.strip()
 
 
-def ask_claude(prompt: str, model: str | None, web_search: bool) -> str:
+def ask_claude(prompt: str, model: str | None, web_search: bool, system_prompt: str | None = None) -> str:
     cmd = ["claude", "-p", prompt]
+    if system_prompt:
+        # Replaces Claude Code's default system prompt, so the model answers only in the role given.
+        cmd += ["--system-prompt", system_prompt]
     if model:
         cmd += ["--model", normalize_claude_model(model)]
     if web_search:
@@ -83,7 +86,13 @@ def announce(provider: str, model: str | None) -> None:
     print(f"{HIGHLIGHT}[{provider} | {model or 'CLI default'}]{RESET}")
 
 
-def ask_model(prompt: str, provider: str = "claude", model: str | None = None, web_search: bool = False) -> str:
+def ask_model(
+    prompt: str,
+    provider: str = "claude",
+    model: str | None = None,
+    web_search: bool = False,
+    system_prompt: str | None = None,
+) -> str:
     """Send a prompt to an LLM through its CLI and return the reply as text.
 
     Runs on your Claude / ChatGPT subscription, not API credits.
@@ -94,6 +103,9 @@ def ask_model(prompt: str, provider: str = "claude", model: str | None = None, w
         model: Optional model name, e.g. "opus 5.5" or "gpt-6-luna". If omitted,
             uses ANTHROPIC_MODEL (claude) or OPEN_AI_MODEL (codex) from .env.
         web_search: If True, the model may search and fetch web pages. Off by default.
+        system_prompt: Optional role instructions. For claude, it replaces Claude Code's
+            default system prompt, so project context is not applied. For codex, it is
+            placed in front of the prompt.
 
     Returns:
         The model's reply, with surrounding whitespace removed.
@@ -113,5 +125,7 @@ def ask_model(prompt: str, provider: str = "claude", model: str | None = None, w
     model = resolve_model(provider, model)
     announce(provider, model)
     if provider == "claude":
-        return ask_claude(prompt, model, web_search)
+        return ask_claude(prompt, model, web_search, system_prompt)
+    if system_prompt:
+        prompt = f"{system_prompt}\n\n{prompt}"
     return ask_codex(prompt, model, web_search)
