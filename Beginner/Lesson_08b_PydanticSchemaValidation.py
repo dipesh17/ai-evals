@@ -3,11 +3,12 @@ Lesson 08B - Schema Validation using Pydantic
 
 Scenario
 --------
-A credit bureau support assistant answers "what is my credit score?"
+A credit bureau's support assistant answers "what is my credit score?"
 by returning structured data: a score, a rating and a recommendation.
-Downstream apps read these fields directly, so the reply must have
-exactly the right shape. Each simulated response below is checked
-against that shape.
+The customer's app reads these fields directly and shows them in the
+app, so the reply must have exactly the right shape. Each simulated
+response below is checked against that shape. The 15 scenarios cover
+valid answers, boundary values and the common ways a model goes wrong.
 
 Why
 ---

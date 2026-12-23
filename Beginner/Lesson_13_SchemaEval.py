@@ -2,8 +2,17 @@
 Lesson 13: Structured Output and Schema Evaluation
 
 Business scenario:
-Evaluate AI-generated credit card product information
-against a predefined JSON output contract.
+A credit card comparison app shows product cards to customers.
+For each card, the AI model fills in a JSON record: product ID,
+name, APR, annual fee, approval likelihood and currency. The app
+reads these fields directly, so every record must follow an agreed
+format: the right field names, the right types and values inside
+the allowed ranges.
+
+A record can look correct to a person and still break the app. For
+example, "apr": "unknown" is text where a number is required, and
+an eligibility of 1.20 is outside the 0 to 1 range. This lesson
+checks each record against that contract with Pydantic.
 
 Learning objectives:
 1. Distinguish input validation from output evaluation.

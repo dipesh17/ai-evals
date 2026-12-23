@@ -3,11 +3,12 @@ Lesson 10 - Live eval with a difficulty breakdown
 
 Scenario
 --------
-The same credit bureau support chatbot as Lessons 02 to 09, now using
-the larger datasets/credit_report_v2.jsonl. It adds harder inputs:
-easy, medium and hard cases, noisy typing, cross-intent queries and a
-prompt injection attempt. Each case is sent to a real model (Claude or
-Codex) and graded against its expected label.
+The same credit bureau support chatbot as Lessons 02 to 09. A customer
+message is sent to a real model (Claude or Codex), which must reply
+with one intent label. The cases are in datasets/credit_report_v2.jsonl
+and range from easy messages to hard ones: noisy typing, messages that
+mix two intents, and prompt injection attempts that try to change the
+bot's instructions. Each reply is graded against the expected label.
 
 Why
 ---

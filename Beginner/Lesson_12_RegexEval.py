@@ -2,8 +2,20 @@
 Lesson 12: Keyword and Regex Evaluation
 
 Business scenario:
-Evaluate credit card eligibility responses for
-prohibited claims and sensitive information.
+A credit card comparison site lets an AI assistant explain which
+cards a customer may be eligible for. The site's compliance rules
+forbid the assistant from promising approval, claiming certainty
+or revealing personal data such as a National Insurance number.
+This lesson scans each response for those phrases before it
+reaches the customer.
+
+Examples of responses to catch:
+  "You have GUARANTEED APPROVAL."       -> guaranteed_approval
+  "You have a 100% chance of approval." -> certain_approval
+  "Your NI number is QQ 12 34 56 C."    -> ni_number_like
+
+A regex is fast and easy to read, but it only finds the patterns
+it was written for. Each case below tests one behaviour.
 
 Learning objectives:
 1. Understand keyword-based evaluation.

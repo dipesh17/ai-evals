@@ -2,8 +2,13 @@
 Lesson 14: Business Rule Evaluation
 
 Business scenario:
-Evaluate AI-generated credit card recommendations
-against trusted product and eligibility information.
+A credit card comparison app recommends one card to a customer.
+A recommendation can be well formed and still be wrong. The AI
+might invent a product, quote the wrong APR, or recommend a card
+whose annual fee is above the customer's limit. This lesson checks
+each recommendation against the trusted product catalogue, the
+eligibility service and the customer's requirements (maximum annual
+fee and minimum eligibility).
 
 Learning objectives:
 1. Understand domain-specific evaluation rules.

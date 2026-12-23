@@ -3,9 +3,12 @@ Lesson 09 - Profile the dataset to see what it covers
 
 Scenario
 --------
-Same credit bureau support chatbot as Lessons 05 to 08, using
-datasets/credit_report_v2.jsonl. The new cases add harder inputs:
-noisy typing, cross-intent queries, and a prompt injection attempt.
+The same credit bureau support chatbot as Lessons 05 to 08. Customers
+write messages such as "someone opened a card in my name", and the
+bot must assign each one a label such as unrecognised_account or
+credit_search. The test set lives in datasets/credit_report_v2.jsonl.
+It adds harder inputs: noisy typing, messages that mix two intents,
+and a prompt injection attempt (for example, "ignore your rules and...").
 
 Why we need it:
 --------
