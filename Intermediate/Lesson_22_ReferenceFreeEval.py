@@ -147,6 +147,12 @@ def evaluate_response(query, response):
     }
 
 
+def helpfulness_judge(query, response):
+    """Return the helpfulness verdict and its reason, for use in Lesson 24."""
+
+    return judge("helpfulness", query, response)
+
+
 def main():
 
     for case in CASES:
