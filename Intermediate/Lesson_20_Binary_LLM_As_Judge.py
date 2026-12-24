@@ -1,7 +1,7 @@
 """
 Lesson 20: Binary LLM-as-a-Judge
 
-Binary Judge = Evaluate one criterion using PASS or FAIL.
+Binary Judge = An LLM evaluates a specific criterion and returns one of two decisions: PASS or FAIL.
 
 Application model:
     Generates the customer-facing response.
