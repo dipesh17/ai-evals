@@ -28,7 +28,7 @@ The lesson asks: can a separate model reliably catch one specific
 failure in a customer-facing answer, including tricky wording?
 
 Run:
-    python Intermediate/Lesson_20_LLM_As_Judge.py
+    python Intermediate/Lesson_20_Binary_LLM_As_Judge.py
 """
 
 import json
