@@ -10,6 +10,8 @@ lesson uses fictional UK credit-report support data.
 
 - Test or build LLM features and want evidence, not "the model looks good".
 - Are a tester or QA engineer moving into AI quality work.
+- Are an AI or software engineer who wants to learn how to engineer evals: building
+  datasets, graders and judges into how you test LLM features.
 - Can read and run short Python scripts. No machine-learning background is needed.
 
 **Probably not, if you:**
