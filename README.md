@@ -1,64 +1,44 @@
 # AI Evals
 
-A hands-on course in evaluating LLM outputs. You start with a tiny pass/fail
-check in plain Python and end with a release gate, a judge that grades other
-models, and experiments you can compare with statistics.
+Hands-on Python lessons on evaluating AI answers. You start with an exact-match
+check and work up to LLM judges, human review and retrieval metrics. Every
+lesson uses fictional UK credit-report support data.
 
-The running example is a fictional UK credit-report support assistant (and,
-in the final lab, a QE test-case generator). Every lesson uses made-up data, so
-nothing here touches real customers.
+## Is this for you?
 
-## What you will get out of it
+**Yes, if you:**
 
-By working through the course you will be able to:
+- Test or build LLM features and want evidence, not "the model looks good".
+- Are a tester or QA engineer moving into AI quality work.
+- Can read and run short Python scripts. No machine-learning background is needed.
 
-- Turn a plain-English requirement into a labelled test set, with slices for
-  routine, edge, and critical cases.
-- Write deterministic graders (exact match, regex, schema, business rules) and
-  test the grader itself before trusting it.
-- Run an eval against a live model, save every run, and compare two runs
-  case by case to see what changed.
-- Break results down by slice so an overall score does not hide a failing group.
-- Use an LLM as a judge, check it against human labels, and measure how often it
-  agrees with you.
-- Score retrieval (precision, recall, MRR, NDCG) and agent behaviour.
-- Put the results behind a release gate that can fail a CI build.
-- Recognise the same eval ported to Langfuse, Braintrust and Inspect.
+**Probably not, if you:**
 
-## Who this is for
+- Want a ready-made evaluation framework or a production library.
+- Need an evaluation platform such as Langfuse, Braintrust or Inspect. The
+  lessons use plain Python, not those tools.
 
-- Testers and QA engineers moving into AI quality work.
-- Developers who build LLM features and want a repeatable way to measure them.
-- Anyone who has been told "the model looks good" and wants evidence instead.
+## What you will learn
 
-You do not need prior machine-learning knowledge. You do need to be comfortable
-reading and running short Python scripts.
+- Turn a requirement into a labelled test set, and check the dataset before you run it.
+- Write graders (exact match, regex, schema, business rules, metrics) and test them first.
+- Run an eval against a live model and save the results.
+- Compare runs and break results down by difficulty or category.
+- Judge answers with humans, with an LLM judge, and check the judge against human labels.
+- Measure retrieval quality with precision, recall, MRR and NDCG.
 
-## Prerequisites
+## Requirements
 
-| Requirement | Why | Needed for |
-| --- | --- | --- |
-| Python 3.10 or newer | Language used by every lesson | All lessons |
-| Git | To clone the repository | Setup |
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI (`claude`), signed in | Live Claude calls run through this CLI | Lessons 3, 4, 10 and the live part of the workbook |
-| [Codex CLI](https://github.com/openai/codex) (`codex`), signed in | Live OpenAI calls run through this CLI | Same as above, for the second provider |
-| A Claude subscription and a ChatGPT subscription | The CLIs use these instead of pay-per-token API credits | Live calls |
-| Python 3.12 (optional) | Lessons 10–12 use optional SDKs in a separate environment | Platform labs only |
+| Requirement | Needed for |
+| --- | --- |
+| Python 3.10 or newer | All lessons |
+| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI (`claude`), signed in | Live Claude calls: lessons 03, 04, 10, 18–25, 27 |
+| [Codex CLI](https://github.com/openai/codex) (`codex`), signed in | Live OpenAI calls: the same lessons |
+| A Claude subscription and a ChatGPT subscription | The CLIs use these instead of pay-per-token API credits |
 
-**Most lessons run offline.** The core harness (Lessons 1–2), the dataset and
-metric lessons, and the error-analysis lesson use canned or fixed data, so they
-need no subscription or network access. Only the lessons that call a model
-(Lessons 3, 4 and 10, plus the live parts of the workbook) need the CLIs.
+Most lessons run offline, with canned answers. Only the lessons above call a model.
 
-Install the CLIs on macOS with Homebrew if you like:
-
-```bash
-brew install codex
-claude   # follow the prompt to sign in
-codex login
-```
-
-## Installation
+## Quick start
 
 ```bash
 git clone https://github.com/dipesh17/ai-evals.git
@@ -68,12 +48,11 @@ python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-cp .env.example .env             # then edit .env as described below
+cp .env.example .env             # then set the models you want
+.venv/bin/python Beginner/Lesson_01_FirstExactMatchEval.py
 ```
 
 ### Configure `.env`
-
-Open `.env` and set the models you want to test:
 
 ```dotenv
 ANTHROPIC_MODEL=claude-haiku-4-5
@@ -81,91 +60,45 @@ OPEN_AI_MODEL=gpt-6-luna
 USE_TOOLS=false
 ```
 
-- `ANTHROPIC_MODEL` is the Claude model used by default.
-- `OPEN_AI_MODEL` is the Codex model used by default.
-- `USE_TOOLS=false` means the models answer from their own knowledge. Set it to
-  `true` to let them search the web, which is only useful for the web-search
-  examples.
+- `ANTHROPIC_MODEL` is the default Claude model.
+- `OPEN_AI_MODEL` is the default Codex model.
+- `USE_TOOLS=false` means models answer from their own knowledge. Set it to
+  `true` to let them search the web.
 
 **Keep `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` unset** in your shell. If they
 are set, the CLIs bill your API account instead of your subscription.
 
-### Check that the live providers work
+Then check that both providers answer:
 
 ```bash
 .venv/bin/python check_config.py
 ```
 
-You should see one answer from Claude and one from OpenAI. If one fails, the
-message says what is missing, usually that the CLI is not installed or not
-signed in.
+## The lessons
 
-## How to use the repository
+The lessons live in [`Beginner/`](Beginner) (01–16) and
+[`Intermediate/`](Intermediate) (17–27). [`AI_EVALS_WORKBOOK.md`](AI_EVALS_WORKBOOK.md)
+lists every lesson with a one-line summary and explains how to work through them.
 
-The course has two layers that work together.
+Run lessons from the repository root:
 
-### 1. The workbook (the guided path)
+```bash
+.venv/bin/python Beginner/Lesson_02_EvalRunnerWithFakeAnswers.py
+.venv/bin/python Beginner/Lesson_04_FullEvalRunAndSaveResults.py claude
+.venv/bin/python Beginner/Lesson_04_FullEvalRunAndSaveResults.py codex --model <model-name>
+```
 
-[`AI_EVALS_WORKBOOK.md`](AI_EVALS_WORKBOOK.md) is the course itself. It has 17
-sections. Each one gives you:
-
-1. A short scenario and a prediction to make before you run anything.
-2. Code to type or paste into a new `eval_course/` folder.
-3. The command to run and the output to expect.
-4. A one-paragraph explanation of why it works.
-
-Work through it in order. Lessons build on each other, so the later ones assume
-the earlier harness exists.
-
-| Part | Sections | What you build |
+| Part | Lessons | What it covers |
 | --- | --- | --- |
-| Local harness | 1–4 | Test cases, a scorer you test first, a replayable runner, and live models with failure paths |
-| Experiments and judging | 5–9 | Paired comparisons, slice analysis, human review, an LLM judge, and judge validation |
-| Platforms | 10–12 | The same eval in Langfuse, Braintrust and Inspect |
-| Advanced evaluation | 13–16 | RAG retrieval, agent evaluation, uncertainty in comparisons, and a CI release gate |
-| Capstone | 17 | Evaluate a QE test-case generator end to end |
+| Build a small eval | 01–09 | Test cases, graders, a runner, live calls, saving results, dataset validation |
+| Grade with code | 10–16 | Live breakdowns, numerical, regex, schema and business-rule checks, metrics, composite checks |
+| Human and LLM judges | 17–26 | Error analysis, human evaluation, golden datasets, LLM judges, rubrics, pairwise comparison, judge validation |
+| Retrieval | 27 | Measuring whether retrieval finds the right documents |
 
-### 2. The Python lessons (reference code)
+### Shared code
 
-The `Beginner/` and `Intermediate/` folders hold complete, runnable versions of
-the ideas. Read them alongside the workbook, or run them on their own.
-
-Each file starts with a docstring that explains the scenario, the learning
-objectives and how to run it. Run lessons from the folder that holds them,
-because they import each other by name:
-
-```bash
-cd Beginner
-../.venv/bin/python Lesson_01_FirstExactMatchEval.py
-```
-
-Useful starting points:
-
-| File | What it shows |
-| --- | --- |
-| `Lesson_01_FirstExactMatchEval.py` | The smallest possible eval: one answer, one check |
-| `Lesson_02_EvalRunnerWithFakeAnswers.py` | A runner that scores a whole dataset, with canned answers so no model is needed |
-| `Lesson_03_AskRealLLMAndGrade.py` | The first live call to a model, graded by the same code |
-| `Lesson_04_FullEvalRunAndSaveResults.py` | Full run, with every result saved to `results/` |
-| `Lesson_05` to `Lesson_09` | Loading datasets from JSON and JSONL, typed cases, validation and coverage profiling |
-| `Lesson_10_LiveEvalWithDifficultyBreakdown.py` | A live run broken down by difficulty |
-| `Lesson_11` to `Lesson_14` | Numerical, regex, schema and business-rule evals |
-| `Lesson_15_*.py` | Metrics for retrieval and classification: precision, recall, F1, MRR, DCG, NDCG |
-| `Lesson_16_CompositeEval.py` | Combining several checks into one verdict |
-| `Intermediate/Lesson_17_ErrorAnalysis.py` | Reviewing AI answers by hand and marking each one PASS or FAIL against an expected answer |
-
-Run the lessons that call a model with the provider as an argument:
-
-```bash
-cd Beginner
-../.venv/bin/python Lesson_04_FullEvalRunAndSaveResults.py claude
-../.venv/bin/python Lesson_04_FullEvalRunAndSaveResults.py codex --model <model-name>
-```
-
-### 3. Shared code
-
-- **`llm_adapter.py`** exposes one function, `ask_model()`, that sends a prompt
-  to Claude or Codex and returns the reply as text. Use it in your own scripts:
+- **`llm_adapter.py`** provides `ask_model()`, which sends a prompt to Claude or
+  Codex and returns the reply as text:
 
   ```python
   from llm_adapter import ask_model
@@ -175,29 +108,25 @@ cd Beginner
   ask_model("Latest news?", provider="claude", web_search=True)
   ```
 
-  Each call prints which provider and model answered, so you always know what
-  you are measuring.
+  Each call prints which provider and model answered.
 
-- **`check_config.py`** checks that both CLIs are installed, signed in and
-  answering.
+- **`check_config.py`** checks that both CLIs are installed, signed in and answering.
 
 ### Datasets and results
 
-- `datasets/` holds the fictional test cases in JSON and JSONL. `credit_report_v1`
-  is the training set and `credit_report_v2` is the test set, so you can see how
-  a prompt change performs on cases it was not tuned for.
-- `results/` is created when you run the live lessons. Each run is saved as a
-  JSONL file with its provider, model, prompt version and per-case verdicts, so
-  you can compare runs later. The folder is git-ignored.
+- `datasets/` holds the fictional cases in JSON and JSONL, plus a knowledge base
+  for the retrieval lesson.
+- `results/` is created by the live lessons. Each saved run records its provider
+  and model. The folder is git-ignored.
 
 ## Repository layout
 
 ```
 .
-├── AI_EVALS_WORKBOOK.md      The guided course (start here)
-├── Beginner/                 Lessons 01–16 as runnable Python
-├── Intermediate/             Lesson 17: error analysis
-├── datasets/                 Fictional test cases (JSON / JSONL)
+├── AI_EVALS_WORKBOOK.md      Lesson list and how to work through them
+├── Beginner/                 Lessons 01–16
+├── Intermediate/             Lessons 17–27
+├── datasets/                 Fictional test cases and knowledge base
 ├── llm_adapter.py            Shared helper for calling Claude and Codex
 ├── check_config.py           Checks that both providers respond
 ├── requirements.txt          Python dependencies
@@ -210,21 +139,19 @@ cd Beginner
 - **`claude: command not found` or `Codex CLI not installed`.** Install the CLI
   and make sure it is on your `PATH`. Open a new terminal after installing.
 - **A live call hangs or times out.** Each call stops after 180 seconds. Check
-  that you are signed in with `claude` and `codex` on their own first.
-- **Results look like they were billed to an API account.** Unset
-  `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` in your shell, then restart the
-  terminal.
-- **`ModuleNotFoundError` for a lesson.** Run the file from its own folder
-  (`cd Beginner`), and make sure the virtual environment is active.
-- **Scores change between runs.** Live models are not deterministic. That is part
-  of what the course teaches, so compare runs with the methods in sections 5 and
-  15 rather than a single number.
+  that `claude` and `codex` each answer on their own first.
+- **Calls are billed to an API account.** Unset `ANTHROPIC_API_KEY` and
+  `OPENAI_API_KEY` in your shell, then restart the terminal.
+- **`ModuleNotFoundError`.** Make sure the virtual environment is active and
+  you run the lesson from the repository root.
+- **Scores change between runs.** Live models are not deterministic. Compare
+  runs over several cases rather than trusting a single number.
 
 ## Contributing
 
-This is a personal learning repository. Issues and suggestions are welcome.
-If you find a broken command or an unclear step in the workbook, open an issue
-with the section number and the output you saw.
+This is a personal learning repository. Issues and suggestions are welcome. If
+you find a broken command or an unclear step, open an issue with the lesson
+file name and the output you saw.
 
 ## Licence
 
