@@ -40,10 +40,11 @@ def normalize_claude_model(model: str) -> str:
     return name
 
 
-def run(cmd: list[str]) -> str:
-    # stdin=DEVNULL: codex exec otherwise waits for extra input on stdin and hangs in the IDE.
+def run(cmd: list[str], *, input_text: str | None = None) -> str:
+    # Close stdin when no input is supplied so the CLI never waits on the IDE.
     result = subprocess.run(
-        cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=TIMEOUT_SECONDS
+        cmd, stdin=subprocess.DEVNULL if input_text is None else None,
+        input=input_text, capture_output=True, text=True, encoding="utf-8", timeout=TIMEOUT_SECONDS
     )
     if result.returncode != 0:
         raise RuntimeError(result.stderr.strip() or result.stdout.strip())
@@ -65,11 +66,13 @@ def ask_claude(prompt: str, model: str | None, web_search: bool, system_prompt: 
 
 
 def ask_codex(prompt: str, model: str, web_search: bool) -> str:
-    if not shutil.which("codex"):
-        raise RuntimeError("Codex CLI not installed. Run: brew install codex && codex login")
+    codex_path = shutil.which("codex")
+    if not codex_path:
+        raise RuntimeError("Codex CLI not found. Install Codex or add it to PATH.")
     web_mode = "live" if web_search else "disabled"
-    cmd = ["codex", "exec", "--model", model, "-c", f'web_search="{web_mode}"', prompt]
-    return run(cmd)
+    # Pass multiline prompts through stdin to keep them out of Windows .cmd parsing.
+    cmd = [codex_path, "exec", "--model", model, "-c", f"web_search={web_mode}", "-"]
+    return run(cmd, input_text=prompt)
 
 
 def resolve_model(provider: str, model: str | None = None) -> str | None:
