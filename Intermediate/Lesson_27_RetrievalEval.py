@@ -81,7 +81,7 @@ def load_knowledge_base():
         return json.load(file)
 
 
-def retrieve_documents(query, documents, k):
+def select_document_ids_with_llm(query, documents, k):
     """Use a live LLM to select ranked document IDs."""
 
     prompt = f"""
@@ -208,7 +208,7 @@ def main():
     for case in CASES:
 
         try:
-            retrieved_doc_ids = retrieve_documents(
+            retrieved_doc_ids = select_document_ids_with_llm(
                 case["query"], documents, K
             )
 
